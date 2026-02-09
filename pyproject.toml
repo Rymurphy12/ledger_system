@@ -1,0 +1,35 @@
+[project]
+name = "ledger_system"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.110.0",
+    "uvicorn[standard]>=0.29.0",
+    "pydantic>=2.7.0",
+    "sqlalchemy>=2.0.0",
+    "asyncpg>=0.29.0",  # Async Postgres driver
+    "alembic>=1.13.0",  # Migrations
+]
+
+[tool.uv]
+dev-dependencies = [
+    "mypy>=1.10.0",
+    "ruff>=0.4.0",
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0"
+]
+
+# --- The Strictness Rules ---
+
+[tool.mypy]
+strict = true  # The "God Mode" setting. No untyped functions allowed.
+disallow_untyped_defs = true
+ignore_missing_imports = false
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+# E: pycodestyle, F: Pyflakes, I: Isort (Import sorting), B: Bugbear (Best practices)
+select = ["E", "F", "I", "B"]
